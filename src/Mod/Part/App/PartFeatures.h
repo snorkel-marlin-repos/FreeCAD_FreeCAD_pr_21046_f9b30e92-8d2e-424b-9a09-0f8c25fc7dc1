@@ -32,7 +32,7 @@
 namespace Part
 {
 
-class PartExport RuledSurface : public Part::Feature
+class RuledSurface : public Part::Feature
 {
     PROPERTY_HEADER_WITH_OVERRIDE(Part::RuledSurface);
 
@@ -64,7 +64,7 @@ private:
     static const char* OrientationEnums[];
 };
 
-class PartExport Loft : public Part::Feature
+class Loft : public Part::Feature
 {
     PROPERTY_HEADER_WITH_OVERRIDE(Part::Loft);
 
@@ -96,7 +96,7 @@ private:
     static App::PropertyIntegerConstraint::Constraints Degrees;
 };
 
-class PartExport Sweep : public Part::Feature
+class Sweep : public Part::Feature
 {
     PROPERTY_HEADER_WITH_OVERRIDE(Part::Sweep);
 

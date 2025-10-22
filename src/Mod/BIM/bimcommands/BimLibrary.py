@@ -652,7 +652,6 @@ class BIM_Library_TaskPanel:
     def place(self, path):
 
         import Part
-        import WorkingPlane
 
         self.shape = Part.read(path)
         if hasattr(FreeCADGui, "Snapper"):
@@ -666,7 +665,8 @@ class BIM_Library_TaskPanel:
             self.delta = self.shape.BoundBox.Center
             self.box.move(self.delta)
             self.box.on()
-            WorkingPlane.get_working_plane()
+            if hasattr(FreeCAD, "DraftWorkingPlane"):
+                FreeCAD.DraftWorkingPlane.setup()
             self.origin = self.makeOriginWidget()
             FreeCADGui.Snapper.getPoint(
                 movecallback=self.mouseMove,

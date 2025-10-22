@@ -24,12 +24,12 @@
 
 #include "GeometryPyCXX.h"
 
-// generated out of Axis.pyi
+// inclusion of the generated files (generated out of AxisPy.xml)
 #include "AxisPy.h"
 #include "AxisPy.cpp"
 
-#include "PlacementPy.h"
 #include "VectorPy.h"
+#include "PlacementPy.h"
 
 using namespace Base;
 
@@ -62,18 +62,18 @@ int AxisPy::PyInit(PyObject* args, PyObject* /*kwd*/)
     }
 
     PyErr_Clear();
-    if (PyArg_ParseTuple(args, "O!", &(AxisPy::Type), &o)) {
-        auto a = static_cast<AxisPy*>(o)->getAxisPtr();
+    if (PyArg_ParseTuple(args, "O!", &(Base::AxisPy::Type), &o)) {
+        Base::Axis* a = static_cast<Base::AxisPy*>(o)->getAxisPtr();
         *(getAxisPtr()) = *a;
         return 0;
     }
 
     PyErr_Clear();
     PyObject* d {};
-    if (PyArg_ParseTuple(args, "O!O!", &(VectorPy::Type), &o, &(VectorPy::Type), &d)) {
+    if (PyArg_ParseTuple(args, "O!O!", &(Base::VectorPy::Type), &o, &(Base::VectorPy::Type), &d)) {
         // NOTE: The first parameter defines the base (origin) and the second the direction.
-        *getAxisPtr() =
-            Axis(static_cast<VectorPy*>(o)->value(), static_cast<VectorPy*>(d)->value());
+        *getAxisPtr() = Base::Axis(static_cast<Base::VectorPy*>(o)->value(),
+                                   static_cast<Base::VectorPy*>(d)->value());
         return 0;
     }
 
@@ -114,7 +114,8 @@ PyObject* AxisPy::reversed(PyObject* args)
     if (!PyArg_ParseTuple(args, "")) {
         return nullptr;
     }
-    return new AxisPy(new Axis(getAxisPtr()->reversed()));
+    Base::Axis a = getAxisPtr()->reversed();
+    return new AxisPy(new Axis(a));
 }
 
 Py::Object AxisPy::getBase() const

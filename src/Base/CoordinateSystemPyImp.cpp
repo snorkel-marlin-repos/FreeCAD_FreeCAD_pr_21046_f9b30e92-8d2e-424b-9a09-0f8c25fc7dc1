@@ -22,15 +22,13 @@
 
 #include "PreCompiled.h"
 
-#include "GeometryPyCXX.h"
-
-// generated out of CoordinateSystem.pyi
+#include "AxisPy.h"
 #include "CoordinateSystemPy.h"
 #include "CoordinateSystemPy.cpp"
-
-#include "AxisPy.h"
+#include "GeometryPyCXX.h"
 #include "PlacementPy.h"
 #include "VectorPy.h"
+
 
 using namespace Base;
 
@@ -132,7 +130,7 @@ Py::Object CoordinateSystemPy::getAxis() const
 
 void CoordinateSystemPy::setAxis(Py::Object arg)
 {
-    if (PyObject_TypeCheck(arg.ptr(), &(AxisPy::Type))) {
+    if (PyObject_TypeCheck(arg.ptr(), &(Base::AxisPy::Type))) {
         AxisPy* axis = static_cast<AxisPy*>(arg.ptr());
         getCoordinateSystemPtr()->setAxis(*axis->getAxisPtr());
         return;

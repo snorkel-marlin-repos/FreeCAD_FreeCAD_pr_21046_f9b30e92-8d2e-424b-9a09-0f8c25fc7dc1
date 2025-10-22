@@ -315,8 +315,7 @@ public:
             bool press = (kbev->getState() == SoKeyboardEvent::DOWN);
             switch (kbev->getKey()) {
                 case SoKeyboardEvent::H:
-                    // Disable H key in editing mode because of conflict with sketcher
-                    if (!ns.viewer->isEditing() && !press) {
+                    if (!press) {
                         ns.setupPanningPlane(ns.viewer->getCamera());
                         ns.lookAtPoint(kbev->getPosition());
                     }
