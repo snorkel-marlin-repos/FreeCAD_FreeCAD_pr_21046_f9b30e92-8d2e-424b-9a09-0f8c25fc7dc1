@@ -66,10 +66,7 @@ class BIM_DimensionHorizontal(gui_dimensions.Dimension):
         }
 
     def Activated(self):
-
-        import WorkingPlane
-
-        self.dir = WorkingPlane.get_working_plane().u
+        self.dir = FreeCAD.DraftWorkingPlane.u
         super().Activated()
 
 
@@ -91,10 +88,7 @@ class BIM_DimensionVertical(gui_dimensions.Dimension):
         }
 
     def Activated(self):
-
-        import WorkingPlane
-
-        self.dir = WorkingPlane.get_working_plane().v
+        self.dir = FreeCAD.DraftWorkingPlane.v
         super().Activated()
 
 

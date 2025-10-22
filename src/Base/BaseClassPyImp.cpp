@@ -20,11 +20,10 @@
  *                                                                         *
  ***************************************************************************/
 
+
 #include "PreCompiled.h"
 
-#include "Type.h"
-
-// generated out of BaseClass.pyi
+// inclusion of the generated files (generated out of BaseClassPy.xml)
 #include "BaseClassPy.h"
 #include "BaseClassPy.cpp"
 
@@ -36,6 +35,7 @@ std::string BaseClassPy::representation() const
     return {"<binding object>"};
 }
 
+
 PyObject* BaseClassPy::isDerivedFrom(PyObject* args) const
 {
     char* name {};
@@ -43,7 +43,7 @@ PyObject* BaseClassPy::isDerivedFrom(PyObject* args) const
         return nullptr;
     }
 
-    auto type = Type::fromName(name);
+    Base::Type type = Base::Type::fromName(name);
     bool valid = (!type.isBad() && getBaseClassPtr()->isDerivedFrom(type));
     return PyBool_FromLong(valid ? 1 : 0);
 }
@@ -55,7 +55,7 @@ PyObject* BaseClassPy::getAllDerivedFrom(PyObject* args) const
     }
 
     std::vector<Base::Type> ary;
-    Type::getAllDerivedFrom(getBaseClassPtr()->getTypeId(), ary);
+    Base::Type::getAllDerivedFrom(getBaseClassPtr()->getTypeId(), ary);
     Py::List res;
     for (const auto& it : ary) {
         res.append(Py::String(it.getName()));

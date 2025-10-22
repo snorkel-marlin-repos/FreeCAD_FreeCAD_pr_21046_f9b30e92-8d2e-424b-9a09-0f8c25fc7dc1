@@ -75,7 +75,7 @@ TaskCreateNodeSet::TaskCreateNodeSet(Fem::FemSetNodesObject* pcObject, QWidget* 
     // check if the Link to the FemMesh is defined
     assert(pcObject->FemMesh.getValue<Fem::FemMeshObject*>());
     MeshViewProvider =
-        freecad_cast<ViewProviderFemMesh*>(Gui::Application::Instance->getViewProvider(
+        dynamic_cast<ViewProviderFemMesh*>(Gui::Application::Instance->getViewProvider(
             pcObject->FemMesh.getValue<Fem::FemMeshObject*>()));
     assert(MeshViewProvider);
 

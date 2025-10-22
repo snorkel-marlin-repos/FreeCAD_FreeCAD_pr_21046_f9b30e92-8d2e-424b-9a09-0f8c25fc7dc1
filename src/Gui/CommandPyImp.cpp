@@ -37,7 +37,7 @@
 #include "Window.h"
 #include "PythonWrapper.h"
 
-// inclusion of the generated files (generated out of CommandPy.pyi)
+// inclusion of the generated files (generated out of CommandPy.xml)
 #include "CommandPy.h"
 #include "CommandPy.cpp"
 #include "ShortcutManager.h"

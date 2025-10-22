@@ -38,7 +38,6 @@ class BIM_Nudge:
         "mode can be dist, up, down, left, right. dist returns a float in mm, other modes return a 3D vector"
 
         from PySide import QtGui
-        import WorkingPlane
 
         mw = FreeCADGui.getMainWindow()
         if mw:
@@ -88,15 +87,22 @@ class BIM_Nudge:
                     return None
                 if mode == "dist":
                     return dist
-                wp = WorkingPlane.get_working_plane()
-                if mode == "up":
-                    return FreeCAD.Vector(wp.v).multiply(dist)
-                if mode == "down":
-                    return FreeCAD.Vector(wp.v).negative().multiply(dist)
-                if mode == "right":
-                    return FreeCAD.Vector(wp.u).multiply(dist)
-                if mode == "left":
-                    return FreeCAD.Vector(wp.u).negative().multiply(dist)
+                elif mode == "up":
+                    return FreeCAD.Vector(FreeCAD.DraftWorkingPlane.v).multiply(dist)
+                elif mode == "down":
+                    return (
+                        FreeCAD.Vector(FreeCAD.DraftWorkingPlane.v)
+                        .negative()
+                        .multiply(dist)
+                    )
+                elif mode == "right":
+                    return FreeCAD.Vector(FreeCAD.DraftWorkingPlane.u).multiply(dist)
+                elif mode == "left":
+                    return (
+                        FreeCAD.Vector(FreeCAD.DraftWorkingPlane.u)
+                        .negative()
+                        .multiply(dist)
+                    )
         return None
 
     def toStr(self, objs):
@@ -285,9 +291,6 @@ class BIM_Nudge_RotateLeft(BIM_Nudge):
         }
 
     def Activated(self):
-
-        import WorkingPlane
-
         sel = FreeCADGui.Selection.getSelection()
         if sel:
             center = self.getCenter(sel)
@@ -299,7 +302,7 @@ class BIM_Nudge_RotateLeft(BIM_Nudge):
                     + ",45,FreeCAD."
                     + str(center)
                     + ",FreeCAD."
-                    + str(WorkingPlane.get_working_plane().axis)
+                    + str(FreeCAD.DraftWorkingPlane.axis)
                     + ")"
                 )
                 FreeCADGui.doCommand("FreeCAD.ActiveDocument.recompute()")
@@ -316,9 +319,6 @@ class BIM_Nudge_RotateRight(BIM_Nudge):
         }
 
     def Activated(self):
-
-        import WorkingPlane
-
         sel = FreeCADGui.Selection.getSelection()
         if sel:
             center = self.getCenter(sel)
@@ -330,7 +330,7 @@ class BIM_Nudge_RotateRight(BIM_Nudge):
                     + ",-45,FreeCAD."
                     + str(center)
                     + ",FreeCAD."
-                    + str(WorkingPlane.get_working_plane().axis)
+                    + str(FreeCAD.DraftWorkingPlane.axis)
                     + ")"
                 )
                 FreeCADGui.doCommand("FreeCAD.ActiveDocument.recompute()")

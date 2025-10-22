@@ -27,7 +27,7 @@
 # include <sstream>
 #endif
 
-// inclusion of the generated files (generated out of PropertyContainerPy.pyi)
+// inclusion of the generated files (generated out of PropertyContainerPy.xml)
 #include "ViewProviderExtensionPy.h"
 #include "ViewProviderExtensionPy.cpp"
 #include "ViewProviderDocumentObject.h"

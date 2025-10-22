@@ -103,9 +103,7 @@ public:
     enum OrbitStyle {
         Turntable,
         Trackball,
-        FreeTurntable,
-        TrackballClassic,
-        RoundedArcball,
+        FreeTurntable
     };
 
     enum class RotationCenterMode {
@@ -216,7 +214,7 @@ protected:
     void setupPanningPlane(const SoCamera* camera);
     int getDelta() const;
     void zoom(SoCamera * camera, float diffvalue);
-    virtual void zoomByCursor(const SbVec2f & thispos, const SbVec2f & prevpos);
+    void zoomByCursor(const SbVec2f & thispos, const SbVec2f & prevpos);
     void doZoom(SoCamera * camera, int wheeldelta, const SbVec2f& pos);
     void doZoom(SoCamera * camera, float logzoomfactor, const SbVec2f& pos);
     void doRotate(SoCamera * camera, float angle, const SbVec2f& pos);
@@ -414,8 +412,6 @@ public:
     const char* mouseButtons(ViewerMode) override;
 
 protected:
-    void zoomByCursor(const SbVec2f & thispos, const SbVec2f & prevpos) override;
-
     SbBool processSoEvent(const SoEvent * const ev) override;
 
     SbVec2s mousedownPos;//the position where some mouse button was pressed (local pixel coordinates).

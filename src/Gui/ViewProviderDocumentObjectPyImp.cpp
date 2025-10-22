@@ -29,7 +29,7 @@
 #include <App/DocumentObjectPy.h>
 #include "Document.h"
 
-// inclusion of the generated files (generated out of ViewProviderDocumentObjectPy.pyi)
+// inclusion of the generated files (generated out of ViewProviderDocumentObjectPy.xml)
 #include "ViewProviderDocumentObjectPy.h"
 #include "ViewProviderDocumentObjectPy.cpp"
 

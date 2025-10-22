@@ -36,7 +36,7 @@
 #include "MDIView.h"
 #include "ViewProviderExtern.h"
 
-// inclusion of the generated files (generated out of DocumentPy.pyi)
+// inclusion of the generated files (generated out of DocumentPy.xml)
 #include "DocumentPy.h"
 #include "DocumentPy.cpp"
 #include <App/DocumentObjectPy.h>

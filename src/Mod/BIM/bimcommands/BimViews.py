@@ -357,10 +357,9 @@ class BIM_Views:
         "adds a WP proxy"
 
         import Draft
-        import WorkingPlane
 
         FreeCAD.ActiveDocument.openTransaction("Create WP Proxy")
-        obj = Draft.makeWorkingPlaneProxy(WorkingPlane.get_working_plane().get_placement())
+        obj = Draft.makeWorkingPlaneProxy(FreeCAD.DraftWorkingPlane.getPlacement())
         self.addToSelection(obj)
         FreeCAD.ActiveDocument.commitTransaction()
         FreeCAD.ActiveDocument.recompute()
